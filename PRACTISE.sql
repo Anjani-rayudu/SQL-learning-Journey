@@ -46,3 +46,16 @@ WHERE salesperson like '%S';
 -- From the people table, show everyone who is in either the 'Tempo' or 'Yummies' or 'Delish' team — using a single IN clause. Then rewrite the same query using OR instead of IN. Which feels cleaner?
 SELECT * FROM people
 WHERE Team IN('Tempo', 'Yummies', 'Delish');
+
+
+
+-- CASE OPERATOR
+SELECT * FROM sales;
+select SaleDate, Amount,
+       case when Amount < 1000 then 'under 1k'
+			when Amount < 5000 then 'under 5k'
+            when Amount < 10000 then 'under 10k'
+            else '10k or more'
+       end
+       as 'Amount category'
+       from sales;
